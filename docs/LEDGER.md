@@ -135,7 +135,7 @@ synced 2 leaves and inserted at 2 and 3): mint → `bal:A = 100`; shield → `ba
 `unshielded` +40, `bal:B` +40; replay of tx2 → `transfers` and `bal:B` unchanged.
 Client view after: A holds 60 privately; B's notes are spent.
 Issues: #7 (closed), #16 (superseded, closed), #18 (decision: the circuit's
-simplifications), #13 (run 3), #10, #17 (Aodh: testnet plumbing, jamboree assessed).
+simplifications), #13 (run 3), #10, #17 (the maintainer: testnet plumbing, jamboree assessed).
 Next: step 3 (#8): the pieces around the chain. Not the aztec-node fork yet: first make
 `nets/demo.sh up` work from a clean machine state in one command (start, deploy, record
 ids) and time it, then an indexer (a long-running reader of `leaves`, `leaf:<i>`,
@@ -176,7 +176,7 @@ starts it; `nets/demo.sh up` starts it after the deploy; the client's `sync` tak
 `EXPIRED (anchor_too_old)`; 63 availability-retention drops against 11 accumulations in
 20 minutes on the six nodes. Filed abutlabs/lasair#93. `nets/demo.sh` now has
 `submit_until`: a payload whose state change is not seen in 36 s is sent again (safe:
-accumulate is a no-op for a payload it already applied). Aodh: fork jamboree instead of a
+accumulate is a no-op for a payload it already applied). The maintainer: fork jamboree instead of a
 new testnet repo; forked to abutlabs/jamboree, submodule added, plan on #17 revised.
 Evidence: `nets/lasair6.sh indexer` → `indexer up: slot 67 leaves 4 transfers 2`;
 `curl localhost:19700/state` → `{'slot': 67, 'leaf_count': 4, 'transfers': 2, 'shielded': 100,
@@ -277,16 +277,16 @@ note 0 commitment 0x0977ba66a42ec9f85fa0abd2031df56242a0ac5fa8653d456364ad15c1b9
   status {'Ready': {'reported_in': {'heade
   ok   bal:A after the shield (-100) = 0000000000000000
   ok   dep:C, arrived by deferred transfer = 6400000000000000
-payload 8642 bytes -> /Users/austinkloske/Projects/abutlabs/Aiden/submodules/jam-privacy-service/out/tx1.hex
+payload 8642 bytes -> submodules/jam-privacy-service/out/tx1.hex
   status {'Ready': {'reported_in': {'heade
   ok   root:note, change 1 of 3 (the claim) = 02be96587523d86dcfb06c26554aabfd8c8853deb863fdf79f1d38b41ec4894d
   ok   dep:C consumed = (none)
 == 2. send: A proves a payment of 40 to B, keeping 60
-payload 8642 bytes -> /Users/austinkloske/Projects/abutlabs/Aiden/submodules/jam-privacy-service/out/tx2.hex
+payload 8642 bytes -> submodules/jam-privacy-service/out/tx2.hex
   status {'Ready': {'reported_in': {'heade
   ok   root:note, change 2 of 3 (the send) = 0d68250c7c46d7bfc267aaf6dfed61deae5d6fd288fd41131c8e6790f14239c2
 == 3. unshield: B proves a spend of its 40 to public account B on service 1
-payload 8642 bytes -> /Users/austinkloske/Projects/abutlabs/Aiden/submodules/jam-privacy-service/out/tx3.hex
+payload 8642 bytes -> submodules/jam-privacy-service/out/tx3.hex
 unshield 40 -> account 2 on service 1; deposit 0
   status {'Ready': {'reported_in': {'heade
   ok   root:note, change 3 of 3 (the unshield) = 1afa4c9544456145e2cae8c9ca651457794cf4bce534840a8bc528ad25dc6c32
@@ -403,10 +403,10 @@ Issues: #8 and #10 closed; #4 (the pj6 soak) and #14 (lasair vs PolkaJam) stay o
 does #17 (jamboree). Still reduced: #15, #18, #19, lasair#93.
 Next: milestone 4, an hour's soak on pj6; then the reductions, starting with #19 (proving in
 the browser) and #18 (the Aztec kernel).
-Blockers: none. The net, indexer and wallet are left running for Aodh to try.
+Blockers: none. The net, indexer and wallet are left running for the maintainer to try.
 
 ## 2026-10-23 10 — phase 2 begins
-Did: Aodh asked to close every open issue and make the demo ready for the JAM implementers'
+Did: the maintainer asked to close every open issue and make the demo ready for the JAM implementers'
 channel, testnet improvements included. `docs/RALPH.md` gained *Phase 2* with a closing
 condition per issue (#4, #11, #12, #13, #14, #15, #17, #18, #19), lasair#93, polish and CI.
 Next: #15 first, since #19 and #18 move the circuit and the toolchain: fork zkVerify's
@@ -526,7 +526,7 @@ Blockers: none. lasair6 left running.
 
 ## 2026-10-23 15 — #17, part one: `jamboree rpc`, a Rust JIP-2 client in our jamboree fork
 (While the soak ran; RALPH's long-run exception: code-only, nothing the soak used.)
-Did: forked jamixir/jamboree (abutlabs/jamboree, branch `lasair`, submodule in Aiden) and
+Did: forked jamixir/jamboree (abutlabs/jamboree, branch `lasair`, submodule in the parent repo) and
 added `jamboree rpc`: head, authorizer, params, services, service, read, submit [--core]
 [--wait], status, deploy, a port of jamswap's offchain/jip2.py, workpackage.py, chain.py,
 chainspec.py and deploy.py (src/rpc: codec, wp, spec, client, mod); dispatched before
@@ -711,7 +711,7 @@ time a guarantee in the previous rotation, though GP allows it (P(eta'_3, lambda
 not pin the five turns to slots (this chain's slots do not track wall time), so lasair#94
 says "consistent with", and pairs it with the pace gap the same wait causes.
 The price: the demo still pulls ghcr.io/abutlabs/lasair:2.1.3 (publishing a lasair image is
-Aodh's call) and keeps its resend after 36 s, which is safe (payloads apply once).
+The maintainer's call) and keeps its resend after 36 s, which is safe (payloads apply once).
 Next: #14 and #17 together: the native nets jamboree launches (jb-pj6, jb-lasair6, jb-mixed)
 with `nets/jb.sh`, the demo's check on each, and refine wall time per client from the mixed
 net's logs; then the comparison table.
@@ -1005,13 +1005,13 @@ Did:
   Solidity diff. Fixtures were regenerated (`scripts/generate_test_fixtures.sh`), 44 of 46
   tests pass, and the invalid-inner pair waits on a bb without its self-check.
 - **The epoch proof on PolkaJam (#23).** Aztec's flags, 113 public inputs, synthetic circuits
-  2^12 to 2^22, on a six-validator polkajam-testnet v0.8.0 (Aodh: Aztec work on PolkaJam,
+  2^12 to 2^22, on a six-validator polkajam-testnet v0.8.0 (the maintainer: Aztec work on PolkaJam,
   not lasair).
 Evidence: `spikes/epoch-proof/measure.sh` → refine gas 153,250,436 (2^12), 155,653,349,
 158,581,383, 161,085,556, 163,676,071, 166,433,017 (2^22); PolkaJam refine 0.157–0.181 s
 (interpreter, Darwin arm64); accumulate's verdicts 01; a public input altered → 00 at
 9,456,761 gas. The 2^24 attempt swapped for 50 minutes in `nargo execute` and was stopped.
-- **Issues.** #22–#28 (`aztec-on-jam`); Aodh's privacy brief as #29–#35
+- **Issues.** #22–#28 (`aztec-on-jam`); the maintainer's privacy brief as #29–#35
   (`privacy-research`, `jip`).
 - **The loop.** `docs/RALPH.md` Phase 3: what closes each issue, and the rules (PolkaJam;
   simulated personas; nothing submitted).
@@ -1034,7 +1034,7 @@ of a tiny package, 4.0% of a full one), 0.19 s, verdicts 01 for the four valid a
 two invalid. `spikes/epoch-proof/measure.sh` → 153,250,436 … 166,433,017, as in ledger 31.
 Beside Ethereum: the precompile's fixed 50,000 gas is about 0.1% of a block; here 4% of a
 full package (#31).
-Also: Aodh found Aztec asking the community for Noir verifiers on other chains, including
+Also: the maintainer found Aztec asking the community for Noir verifiers on other chains, including
 Polkadot (x.com/aztecnetwork/status/1641394426005315587; not opened from here). Noted on #35
 and #22 as a lead.
 Next: #24's second half, `verify_blob_kzg_proof` per blob (binding the data to its
@@ -1250,7 +1250,7 @@ verified Ethereum comparisons).
 ## 2026-10-23 43 — #29: LESSONS.md drafted, its Ethereum comparisons checked; #40 filed (Aztec's benchmark uses a mock verifier)
 Why this issue: #23's 2^24 is proving (memory-bound), and #29 is reading and writing. Its
 inputs from #23, #24, #37 and #39 are measured.
-Did: `docs/privacy/LESSONS.md`, Aodh's first question answered with each claim linked to its
+Did: `docs/privacy/LESSONS.md`, the maintainer's first question answered with each claim linked to its
 evidence. Checking the draft's Ethereum figures changed three of them:
 - The block gas limit is 60M (Fusaka, EIP-7935), not the draft's 36M.
 - "25 to 2,000 times" was unfounded. Like with like (share of the budget each check runs in),
@@ -1560,7 +1560,7 @@ Nothing was submitted or posted outside this repository's issues.
   line touches only this file, and its run is checked before the phase is called done.
 
 ## 2026-10-24 61 — Phase 4 opened: Aztec on JAM without the JIP
-Why: Aodh asked to complete Aztec on JAM under today's specs, keeping JIP-8 in reserve.
+Why: the maintainer asked to complete Aztec on JAM under today's specs, keeping JIP-8 in reserve.
 Did: RALPH.md's Phase 4 section, and issues #49–#53 under #28. The lasair fuzzer check gives
 exit 0 (nothing new). Aztec v6's L1 fixtures (`mixed_checkpoint_1.json` and others) hold real
 headers, header hashes, blob commitments, batched blob inputs, bodies and inbox messages. So
@@ -1758,7 +1758,7 @@ Evidence:
 Issues: #54 closed.
 Next: Phase 4's done check.
 
-## 2026-10-24 70 — Phase 4: every row closed; the demo check waits on Aodh's demo net
+## 2026-10-24 70 — Phase 4: every row closed; the demo check waits on the maintainer's demo net
 Checked:
 - **Rows:** #48–#54 are closed, each with its command and output on the issue and its ledger
   entry (62–69). #28 carries an end-of-phase status comment.
@@ -1766,13 +1766,13 @@ Checked:
 - **Demo:** not yet re-run. The committed demo code (services/privacy, client) is unchanged since
   Phase 3's pass, and the privacy service builds to the same code hash, 0x97e7677f…. But the
   done condition asks for a run from clean. The other session (aiden-9f) has its polkajam demo
-  net up for Aodh's browser, and pj6 can't run beside it: indexer port 19700, the shared
-  out/state ids, out/wallet.pid, and the indexer container. Once Aodh is done with it: `NET=polkajam
+  net up for the maintainer's browser, and pj6 can't run beside it: indexer port 19700, the shared
+  out/state ids, out/wallet.pid, and the indexer container. Once the maintainer is done with it: `NET=polkajam
   nets/demo.sh down`, `NET=pj6 nets/demo.sh down; up; check`, then `NET=polkajam nets/demo.sh up`
   to restore his net.
 
 ## 2026-10-25 71 — The demo on PolkaJam's own testnet: dev accounts, public payments, an explorer and viewing keys
-Why: Aodh's wallet send failed on lasair6 ("never reached the chain after 3 sends"), and he
+Why: the maintainer's wallet send failed on lasair6 ("never reached the chain after 3 sends"), and he
 asked for a demo that shows what JAM records publicly beside what it keeps private.
 Found: two causes of the failed send. lasair 2.1.3's guarantor let packages expire
 (anchor_too_old). And once another transfer had moved the tree, the wallet kept resending a
@@ -1832,7 +1832,7 @@ Open (review, 2026-10-25):
   before that, and every epoch since has fallen back to AURA with fewer than 12 tickets. By
   2026-10-25 every package was refused: "invalid epoch 794876, reference epoch is 792935". A fresh
   `down; up` is needed. The cause is not known; the Mac sleeping is a guess.
-- **`docs/images/demo.gif` predated this work** (wallets A and B). Remade 2026-10-25, at Aodh's
+- **`docs/images/demo.gif` predated this work** (wallets A and B). Remade 2026-10-25, at the maintainer's
   request, by `RECORD=1 node client/e2e/explorer.mjs` on a fresh net (`client/e2e/film.mjs`):
   - an opening crawl (`client/e2e/film.html`: the KYC Empire against ZK rebels, Aztec's proofs
     finding a home in JAM's work packages);
@@ -1843,10 +1843,10 @@ Open (review, 2026-10-25):
     stack it runs.
   The wallet is rebranded the JAM Rebel Wallet and the explorer the Imperial Ledger (demo-wallet
   `jam`: a starfield bar, "The Empire sees" beside each move). e2e.mjs no longer records.
-Next: Aodh's review and commit; then a fresh net, the GIF, and the two fixes.
+Next: the maintainer's review and commit; then a fresh net, the GIF, and the two fixes.
 
 ## 2026-10-26 72 — The demo's four bugs from entry 71, fixed, each with a test that fails without its fix
-Why: Aodh's order for a stable demo on lasair (#57): the demo's bugs first, then lasair#94, then
+Why: the maintainer's order for a stable demo on lasair (#57): the demo's bugs first, then lasair#94, then
 the reader's lag (#83). lasair resends more than PolkaJam, so these bugs bite harder there.
 Fixed:
 - **Pay and mint judged by their nonce.** The wallet judged "landed" by the payer's balance, so a
@@ -1971,7 +1971,7 @@ was 6.8 MB); screenshots 11 to 14 retaken on the same run.
 
 ## 2026-10-27 76 — Aztec's own stack on JAM: the map, the research, the plan (#63, #71)
 
-Aodh: get onto Aztec's full stack, unmodified where it can be, before the lasair demo is
+The maintainer: get onto Aztec's full stack, unmodified where it can be, before the lasair demo is
 published; a map of what is Aztec's, what is ours and what needs the curve calls. Decided: our own
 wallet on Aztec's Apache-2.0 libraries (demo-wallet's code has no licence, so none is copied); the
 map lives in `docs/aztec/STACK.md` (Mermaid) and as a GitHub Pages page (`docs/aztec/index.html`).
@@ -1987,9 +1987,9 @@ Research (#63, closed), one Apple M-series Mac:
 
 Plan: #64 to #70 under #71.
 
-## 2026-10-27 77 — The README rewritten; the docs site (Aodh's direction)
+## 2026-10-27 77 — The README rewritten; the docs site (the maintainer's direction)
 
-Aodh: the README was verbose and assumed knowledge ("JAM experts & aztec experts won't know
+The maintainer: the README was verbose and assumed knowledge ("JAM experts & aztec experts won't know
 what we're talking about"); write it toward the end goal, CEO tone, let diagrams on GitHub
 Pages explain; the Pages docs should read like proper docs for the port and describe the JIP
 proposal without assuming the reader knows what a JIP is.
@@ -2101,7 +2101,7 @@ refused transfer's original is never sent, and the earlier mint's balance proves
 proofs made in the tab, verified by the node — "verify Chonk proof" per transaction in its log).
 The 141 ms includes the RPC round trip. One Apple M-series Mac.
 
-## 2026-10-27 82 — The docs home: one private transfer, step by step (Aodh)
+## 2026-10-27 82 — The docs home: one private transfer, step by step (the maintainer)
 
 The Pages home gains a walkthrough: eight steps from the browser tab to finality, each lighting
 its stage tile and naming who acts, which library runs, what it hands over, and the measured
@@ -2258,7 +2258,7 @@ extrinsic 84–132 KB instead of 2.2 MB. Details and the table in `spikes/chonk-
 A lasair bug found and fixed (lasair 690e223, gate green 49/0): refine's `historical_lookup`
 returned none for every preimage but a service's code, because the guarantor and the auditor
 ran refine over an empty service account. It now reads Lambda over the state at the lookup
-anchor. jamboree gains `rpc provide` (local commit 2f84717 on its `lasair` branch, for Aodh to
+anchor. jamboree gains `rpc provide` (local commit 2f84717 on its `lasair` branch, for the maintainer to
 push: the fork is public).
 
 ## 2026-10-28 90 — Path B: two Aztec client proofs a package, one shared IPA (#73, step 2)

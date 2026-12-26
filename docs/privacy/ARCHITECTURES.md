@@ -1,12 +1,12 @@
 # Is there a better privacy architecture for JAM than Aztec's? (#30)
 
-Aodh's question (#35): *is there a drastically different privacy architecture that would work
+The maintainer's question (#35): *is there a drastically different privacy architecture that would work
 better in JAM than Aztec (the compute challenge seems inherent with heavy/slow calcs occurring
 on client hardware being the optimal architecture)?*
 
 **Short answer: yes, one that uses what JAM has and Ethereum lacks.** That is many cores
 re-executing in parallel, with refine's 5 billion gas a package. Users still prove on their
-own devices, which Aodh is right to call inherent: the private inputs must never leave the
+own devices, which the maintainer is right to call inherent: the private inputs must never leave the
 device. But JAM can then check every user's proof directly, across cores in parallel, with no
 folding prover. It updates the shared tree in one refine a slot instead of in each proof. The
 cost is a bounded number of tree insertions a slot, and user proofs small enough to check

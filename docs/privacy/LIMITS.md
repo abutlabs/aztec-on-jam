@@ -1,6 +1,6 @@
 # Fundamental spec limits for privacy on JAM, and whether a JIP is warranted (#31)
 
-Aodh's question (#35): *if this exercise has revealed or underscored a fundamental challenge for
+The maintainer's question (#35): *if this exercise has revealed or underscored a fundamental challenge for
 current JAM specs to facilitate Aztec-like privacy (reminiscent of how the original zk.money
 was shuttered as a dapp on Ethereum L1 due to unreconcilable challenges), then formulate and
 propose a JIP.*
@@ -31,7 +31,7 @@ spec-level, or belong to clients (below).
 
 ## zk.money's lesson, as the sources state it
 
-Aodh's framing is that zk.money was shut down on Ethereum L1 over unreconcilable challenges.
+The maintainer's framing is that zk.money was shut down on Ethereum L1 over unreconcilable challenges.
 Aztec's own account is narrower. Aztec announced the sunset of Aztec Connect, which ran
 zk.money, on 13 March 2023, and disabled deposits on 31 March 2023. It stopped producing
 blocks on 31 March 2024, open-sourced the code and invited forks. It gave its reason as

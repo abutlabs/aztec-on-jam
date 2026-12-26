@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The docs reviewer (Aodh, 2026-10-28): the Pages site must not carry retired approaches or
+# The docs reviewer (the maintainer, 2026-10-28): the Pages site must not carry retired approaches or
 # raw jargon. Run before every push that touches docs/; exit 1 names each stale line.
 #   scripts/docs-check.sh
 set -uo pipefail

@@ -1,6 +1,6 @@
 # A post for the JAM implementers' channel
 
-For Aodh to send; the loop never posts.
+For the maintainer to send; the loop never posts.
 
 ---
 

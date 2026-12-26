@@ -1,6 +1,6 @@
 # What this exercise taught about privacy on JAM (#29)
 
-Aodh's question (#35): *what did this exercise teach us about JAM's ability to provide privacy
+The maintainer's question (#35): *what did this exercise teach us about JAM's ability to provide privacy
 at a scale and quality that could rival Aztec's vision and standards under JAM's current
 specs?*
 

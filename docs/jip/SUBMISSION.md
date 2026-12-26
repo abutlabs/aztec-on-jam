@@ -1,4 +1,4 @@
-# JIP-8: submission note for Aodh (#34)
+# JIP-8: submission note for the maintainer (#34)
 
 **Nothing has been submitted or posted.** `jip-final.md` is ready to become a pull request to
 polkadot-fellows/JIPs when you decide to send it. These are the steps between here and there,

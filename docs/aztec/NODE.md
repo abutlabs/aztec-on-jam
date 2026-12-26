@@ -4,7 +4,7 @@
 as its L1 would, backed by the settlement service on JAM: reads over JIP-2, writes as work
 packages. Aztec's packages run as released (`@aztec-labs/aztec` 6.0.0), with their own L1
 client, ABIs and archiver. The four seams of `BOUNDARY.md` would be cleaner, but they are a patch
-to Aztec's code, and keeping one alive is what Aodh asked to avoid. They stay a proposal for
+to Aztec's code, and keeping one alive is what the maintainer asked to avoid. They stay a proposal for
 Aztec, for a later phase.
 
 ## The record

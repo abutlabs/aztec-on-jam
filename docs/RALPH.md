@@ -17,7 +17,7 @@ not touch what the run uses may proceed; each step gets its own ledger entry.
 
 ## Where things are
 
-- `/Users/austinkloske/Projects/abutlabs/Aiden/submodules/aztec-on-jam` — this
+- `submodules/aztec-on-jam` — this
   repo: the service (`services/privacy`), the public-balance helper, spikes, nets, docs.
   Push to `origin main` after every verified step.
 - `../aztec-packages` (fork, pinned at `v6.0.0`), `../aztec-node` (fork), `../demo-wallet`
@@ -32,7 +32,7 @@ not touch what the run uses may proceed; each step gets its own ledger entry.
   branch `jam-privacy`, and ledgered with the reason.
 - `../zk-jam-service` — the pattern to copy for a refine verifier, a spike's gas
   measurement (`spikes/groth16-gas`) and a lasair deploy.
-- Never commit or push in the parent `Aiden` repo.
+- Never commit or push in the parent repo.
 
 ## The machine
 
@@ -102,11 +102,11 @@ the ledger.
 - No duplicated code between the two services; share a crate.
 - When something fails three times the same way, stop, write the failure and the
   hypotheses in the ledger, and take the next step that doesn't depend on it.
-- Write for Aodh: short, specific, with the command and the numbers.
+- Write for the maintainer: short, specific, with the command and the numbers.
 
 ## GitHub issues: the work is visible there
 
-The repo `abutlabs/aztec-on-jam` tracks everything as issues, so Aodh can follow
+The repo `abutlabs/aztec-on-jam` tracks everything as issues, so the maintainer can follow
 and so later sessions can pick up where this one stopped:
 
 - One `milestone` issue per milestone, one `step` issue per plan step (they exist; `gh
@@ -137,7 +137,7 @@ Blockers: <none, or what and why>
 
 # Phase 2: ready for the JAM implementers' channel
 
-Phase 1 ended with `DEMO READY` (ledger entry 9). Phase 2's goal, from Aodh (2026-10-23):
+Phase 1 ended with `DEMO READY` (ledger entry 9). Phase 2's goal, from the maintainer (2026-10-23):
 close every open issue and make the demo polished enough to show the JAM implementers'
 channel, with the testnet improvements included. Everything phase 1 made true must stay
 true: `nets/demo.sh up`, `check` and the e2e run pass on every net the demo supports.
@@ -154,7 +154,7 @@ The issues open when phase 2 began, and what closes each one:
 | #12 tools | `scripts/bootstrap.sh` checks and installs every tool at its pinned version on a fresh macOS or Linux machine, and `docs/TOOLS.md` matches it. |
 | #14 lasair vs PolkaJam | The same privacy package refined and accumulated on both clients: refine wall time, slot-to-accumulation latency, move latency in the wallet, on lasair6, pj6 and a mixed net; a table in the README and the issue. |
 | #4 an hour on pj6 | `nets/demo.sh` runs on the PolkaJam-only net, and a soak sends one privacy package a slot for an hour: zero dropped roots, finality advancing, numbers in the ledger. |
-| #17 testnet plumbing | Our fork of jamixir's jamboree (`../jamboree`, branch `lasair`) launches the demo's nets (lasair-only, PolkaJam-only, mixed) and has `deploy`, `submit`, `read` and `status` over JIP-2 in Rust; the demo uses it instead of jamswap's Python; its headless check runs in our verification; and an issue on jamixir/jamboree offers the work upstream (Aodh asked for this), linking the branch. |
+| #17 testnet plumbing | Our fork of jamixir's jamboree (`../jamboree`, branch `lasair`) launches the demo's nets (lasair-only, PolkaJam-only, mixed) and has `deploy`, `submit`, `read` and `status` over JIP-2 in Rust; the demo uses it instead of jamswap's Python; its headless check runs in our verification; and an issue on jamixir/jamboree offers the work upstream (the maintainer asked for this), linking the branch. |
 
 Also, for the channel:
 
@@ -163,7 +163,7 @@ Also, for the channel:
   If it cannot be fixed safely, say why in the issue and the README.
 - **Polish:** a recorded walk-through (a GIF or video of the two browsers, made by the e2e
   script), `docs/DEMO.md` for an implementer who has ten minutes, the README tightened, and
-  `docs/ANNOUNCE.md`, a short post for the channel that Aodh sends himself. Never post to
+  `docs/ANNOUNCE.md`, a short post for the channel that the maintainer sends himself. Never post to
   the channel or any public forum from the loop, apart from the jamboree upstream issue.
 - **CI:** a GitHub Actions workflow that builds both services and the circuit and runs the
   checks that need no network (`cargo check`, `nargo test`, the verifier spike's host test).
@@ -188,7 +188,7 @@ evidence in the ledger:
 # Phase 3: Aztec on JAM, privacy on JAM, and a JIP
 
 Phase 2 ended with `CHANNEL READY` (ledger 27, corrected in 28; the demo's checks still hold
-and must keep holding). Phase 3's goal, from Aodh (2026-10-23): run Aztec's own software on
+and must keep holding). Phase 3's goal, from the maintainer (2026-10-23): run Aztec's own software on
 JAM with JAM as its settlement layer (#28), and answer his privacy brief (#35): what this
 work teaches about privacy on JAM, whether another architecture suits JAM better, and, if
 the current specs have a fundamental limit, a JIP, reviewed and finished, ready for him to
@@ -207,7 +207,7 @@ submit later.
 
 ## Rules for this phase
 
-- **Measure Aztec and ZK work on PolkaJam**, never lasair (Aodh): the native
+- **Measure Aztec and ZK work on PolkaJam**, never lasair (the maintainer): the native
   `polkajam-testnet` v0.8.0 as `spikes/epoch-proof/measure.sh` runs it, gas and time from
   PolkaJam's JIP-3 telemetry, verdicts read back from service storage.
 - **This machine has 16 GB.** A 2^24 proof does not fit (#23); don't retry what swapped.
@@ -216,7 +216,7 @@ submit later.
   Williamson for review quality; every review file says at its top that it is not the
   person's view. Never attribute a statement to the real people.
 - **Nothing is submitted or posted**: no JIP submission, no upstream issue or PR to Aztec,
-  zkVerify or the JAM repos, unless Aodh asks in a later message. Drafts live in this repo.
+  zkVerify or the JAM repos, unless the maintainer asks in a later message. Drafts live in this repo.
 - **Sources for every claim** about the Gray Paper (0.8.0 text, section), Aztec (code path
   at a pinned commit) or history (zk.money): cited inline.
 
@@ -245,7 +245,7 @@ submit later.
 | #31 limits and the JIP decision | `docs/privacy/LIMITS.md` committed and the decision recorded on the issue. |
 | #32 JIP draft | `docs/jip/FORMAT.md` (the JIP process, sourced) and a complete `docs/jip/jip-draft.md` in that format; skipped (closed with the reason) only if #31 decides no JIP. |
 | #33 JIP reviews | `docs/jip/reviews/`: both personas' numbered comments, each's responses to the other's, and a synthesis table. |
-| #34 JIP final | `docs/jip/jip-final.md` with a change log citing review comments, numbers reproducible from this repo, and a submission note for Aodh. |
+| #34 JIP final | `docs/jip/jip-final.md` with a change log citing review comments, numbers reproducible from this repo, and a submission note for the maintainer. |
 | #28, #35 tracking | Stay open as `roadmap`; each carries a status comment listing what is done and what remains. |
 
 ## Phase 3 done
@@ -257,7 +257,7 @@ nets/demo.sh up`, `check`, from clean), and CI is green on the last commit.
 # Phase 4: Aztec on JAM, settling without the JIP
 
 Phase 3 ended with `PHASE 3 DONE` (ledger 60). JIP-8 is kept in reserve
-(`docs/jip/SUBMISSION.md`). Phase 4's goal, from Aodh (2026-10-24): complete Aztec on JAM
+(`docs/jip/SUBMISSION.md`). Phase 4's goal, from the maintainer (2026-10-24): complete Aztec on JAM
 under today's specs. Every per-package cost was measured to fit without host calls: about
 981M a checkpoint and 813M an epoch proof, against a tiny package's 1e9 (#23, #37, #39). The
 settlement service becomes Aztec's Rollup, Inbox and Outbox, checked against Aztec v6's own

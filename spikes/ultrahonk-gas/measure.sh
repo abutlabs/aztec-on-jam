@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Meter one UltraHonk verification in refine on lasair's in-process rig, for bb 3.0.3 and
 # bb 5.0.0 proofs of the same circuit, zk and plain, with two negative controls each.
-#   spikes/ultrahonk-gas/measure.sh            (paths assume the Aiden/submodules layout)
+#   spikes/ultrahonk-gas/measure.sh            (paths assume the parent repo's submodules/ layout)
 # Needs ~/.bb/versions/bb-{3.0.3,5.0.0} and ~/.nargo/versions/nargo-{1.0.0-beta.16,1.0.0-rc.5}
 # (scripts/bootstrap.sh installs them).
 set -euo pipefail
